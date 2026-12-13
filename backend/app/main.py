@@ -27,17 +27,22 @@ async def lifespan(app: FastAPI):
     init_db()
     ds_service.ensure_demo_dataset()
     yield
-
-
 def create_app() -> FastAPI:
     app = FastAPI(title="CYBERNEXUS 2.0 API", version="2.0.0", description=DESCRIPTION, lifespan=lifespan)
+
     app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)    for r in (health, datasets, model, predict, stats, incidents, investigate, reports):
+        CORSMiddleware,
+        allow_origins=[
+            "https://cyber-nexus-2-0.vercel.app",
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+        ],
+        allow_credentials=False,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    for r in (health, datasets, model, predict, stats, incidents, investigate, reports):
         app.include_router(r.router, prefix="/api")
 
     @app.exception_handler(RequestValidationError)
