@@ -57,8 +57,7 @@ def get_settings() -> Settings:
     models_dir = Path(os.environ.get("CYBERNEXUS_MODELS_DIR", root / "models"))
     datasets_dir = Path(os.environ.get("CYBERNEXUS_DATASETS_DIR", root / "datasets"))
     origins = os.environ.get(
-        "CYBERNEXUS_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
-    )
+    "CYBERNEXUS_CORS_ORIGINS", "https://cyber-nexus-2-0.vercel.app,http://localhost:5173,http://127.0.0.1:5173"    )
     return Settings(
         root=root,
         datasets_dir=datasets_dir,
