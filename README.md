@@ -238,5 +238,3 @@ https://cyber-nexus-2-0.vercel.app/
 
 **Developed by:** Shagun Singh
 
-**GitHub:**  
-https
