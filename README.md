@@ -1,84 +1,242 @@
-# CYBERNEXUS 2.0
-**Explainable AI-Driven Network Threat Detection and Cyber Threat Intelligence Platform**
+# 🛡️ CYBERNEXUS 2.0
+### AI-Powered Cyber Threat Intelligence & Network Security Operations Platform
 
-An academic SOC platform: network-flow validation → Isolation Forest anomaly detection (+ optional Random Forest attack-pattern classifier) → explainable alerts → an immersive 3D command center (interactive globe + 3D network topology), investigation, incidents and reports.
+<p align="center">
+  <b>Detect. Analyze. Investigate. Predict.</b>
+</p>
 
-> **Data notice.** The bundled dataset (`datasets/synthetic_flows.csv`) is **synthetic demonstration data**. The UI shows a "Synthetic demo data" badge everywhere and every metric describes that generated data only — never real-world detection performance. "Live monitoring" is a **replay** of a stored analysis run, not a live network feed.
+<p align="center">
+  <a href="https://cyber-nexus-2-0.vercel.app/">
+    🚀 **LIVE APPLICATION — OPEN CYBERNEXUS 2.0**
+  </a>
+</p>
 
-## Stack
-Backend: Python, FastAPI, Pydantic, Pandas, NumPy, scikit-learn, NetworkX, Joblib, SQLite.
-Frontend: React 18, TypeScript, Vite, Tailwind CSS, React Three Fiber / Three.js / drei, Framer Motion, Recharts (fonts bundled locally, works offline).
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-2.0.0-blueviolet?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Python-FastAPI-blue?style=for-the-badge&logo=python" />
+  <img src="https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react" />
+  <img src="https://img.shields.io/badge/AI-Machine%20Learning-orange?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Deployment-Live-success?style=for-the-badge" />
+</p>
 
-## Windows setup (exact)
-Prerequisites: **Python 3.10+** (with the `py` launcher, "Add to PATH") and **Node.js 18+ LTS**. No paid API or external dataset is needed.
+---
 
-**One click:** extract the ZIP, open the folder, double-click **`start.bat`**.
-It creates `.venv`, installs dependencies, prepares the demo model, starts both servers and opens http://localhost:5173.
+## 🌐 Live Demo
 
-**Manual (PowerShell, from the project root):**
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1          # if blocked: Set-ExecutionPolicy -Scope Process Bypass
-pip install -r requirements.txt
-python scripts\bootstrap_demo.py      # synthetic data -> train -> analyse (takes ~2-10 s)
+**Experience CYBERNEXUS 2.0 here:**
 
-# terminal 1 - backend (http://127.0.0.1:8000, docs at /docs)
-python -m uvicorn backend.app.main:app --port 8000
+### 👉 https://cyber-nexus-2-0.vercel.app/
 
-# terminal 2 - frontend (http://localhost:5173)
+Backend API: https://cybernexus-2-0.onrender.com
+
+API Health Check: https://cybernexus-2-0.onrender.com/api/health
+
+---
+
+## 📌 About The Project
+
+**CYBERNEXUS 2.0** is an AI-powered network security and cyber threat intelligence platform designed to help security analysts monitor network activity, identify suspicious traffic patterns, detect anomalies, and investigate potential cyber threats.
+
+The platform combines Machine Learning, network traffic analysis, backend APIs, and an interactive security dashboard to provide a centralized environment for cybersecurity monitoring and analysis.
+
+It aims to simplify complex network security information and transform raw traffic data into meaningful security insights.
+
+---
+
+## 🎯 Project Objectives
+
+- Monitor and analyze network traffic.
+- Identify abnormal and suspicious network activities.
+- Apply Machine Learning techniques for anomaly detection.
+- Support investigation of potential security incidents.
+- Present threat intelligence through a centralized dashboard.
+- Generate structured insights for security analysis.
+- Explore explainable and predictive cybersecurity analytics.
+
+---
+
+## ✨ Key Features
+
+### 🧠 AI & Machine Learning
+- Machine Learning-based network anomaly detection.
+- Trained detection model.
+- Classification and evaluation support.
+- Analysis of network flow characteristics.
+- Foundation for predictive threat intelligence.
+
+### 🌐 Network Traffic Analysis
+- Network flow data processing.
+- Dataset upload and validation.
+- Traffic feature analysis.
+- Suspicious activity identification.
+
+### 🚨 Threat Monitoring
+- Security alerts and incident monitoring.
+- Threat investigation workflows.
+- Network security statistics.
+- Structured analysis results.
+
+### 📊 Security Operations Dashboard
+- Centralized security monitoring interface.
+- Interactive data visualization.
+- Threat and incident overview.
+- Analysis and reporting capabilities.
+
+---
+
+## 🏗️ System Architecture
+
+```text
+              CYBERNEXUS 2.0
+                     |
+          +----------+----------+
+          |                     |
+      FRONTEND               BACKEND
+          |                     |
+     React + Vite           FastAPI
+          |                     |
+   Security Dashboard     REST API Routes
+          |                     |
+          |              Data Processing
+          |                     |
+          |              Feature Engineering
+          |                     |
+          |              Machine Learning
+          |                     |
+          +----------+----------+
+                     |
+              Threat Analysis
+                     |
+             Security Insights
+```
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python, TypeScript |
+| Frontend | React, Vite |
+| Backend | FastAPI |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| API Communication | REST API |
+| Deployment | Vercel, Render |
+| Version Control | Git, GitHub |
+
+---
+
+## ⚙️ Project Setup & Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/shagunsingh020202-max/CyberNexus-2.0.git
+cd CyberNexus-2.0
+```
+
+### 2. Backend Setup
+
+```bash
+python -m venv .venv
+```
+
+Activate virtual environment:
+
+**Windows:**
+```bash
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r backend/requirements.txt
+```
+
+Start the backend:
+
+```bash
+uvicorn app.main:app --app-dir backend --reload
+```
+
+Backend:
+http://127.0.0.1:8000
+
+API documentation:
+http://127.0.0.1:8000/docs
+
+### 3. Frontend Setup
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
-If the first screen says "No analysis exists yet", click **Initialise demo** (same as `bootstrap_demo.py`).
-Project inside OneDrive and seeing SQLite lock errors? Set `CYBERNEXUS_DATA_DIR` (see `.env.example`).
 
-## Tests
-```powershell
-python -m pytest -q                                   # backend: 45 tests
-cd frontend
-npm test                                              # 9 unit tests (3 live tests skipped)
-npm run build                                         # strict TypeScript check + production build
-# live frontend<->backend integration test (backend must be running):
-$env:RUN_LIVE="1"; $env:VITE_API_BASE="http://127.0.0.1:8000"; npm test
-# optional browser sweep of all pages (pip install playwright; python -m playwright install chromium):
-python scripts\browser_smoke.py http://localhost:5173
-```
+Frontend:
+http://localhost:5173
 
-## Project structure
-```
-CYBERNEXUS_2/
-├─ backend/app/        core/ (config, sqlite)  ml/ (validation, features, pipeline, explain, severity)
-│                      services/  routers/  demo/generator.py  schemas.py  main.py
-├─ frontend/src/       pages/ (10 modules)  three/ (Globe, TopologyScene, glow)  components/  api/  lib/
-├─ datasets/           synthetic_flows.csv + README (feature dictionary, labels)
-├─ models/             trained model is written here on first run
-├─ scripts/            generate_dataset.py  bootstrap_demo.py  browser_smoke.py
-├─ tests/              test_validation.py  test_ml.py  test_api.py  conftest.py
-├─ docs/               ARCHITECTURE  API  ML_WORKFLOW  LIMITATIONS  VIVA
-├─ README.md  requirements.txt  .env.example  start.bat
-```
+---
 
-## Dashboard modules
-1. **Command Center** – full-bleed 3D globe (holographic Earth, land point-cloud, animated arcs and particle streams, pulsing threat markers, hover/click/zoom/pan/rotate, camera fly-to), floating glass HUD with animated counters, severity mix, top sources, highest-risk detections, timeline, "cinematic view" toggle.
-2. **Live Monitoring** – replay stream, throughput chart, flow radar, event feed.
-3. **AI Threat Detection** – search, severity/pattern/date filters, sortable table, feature-level explanations, open incident.
-4. **Network Topology** – 3D graph (shapes per role, status colours, anomalous edges with moving particles, selectable anomaly paths, node intel).
-5. **Investigation** – IP dossier: KPIs, behaviour tags, timeline, peers, ports, evidence flows.
-6. **Incidents** – board with status workflow, assignee, notes, event timeline.
-7. **Attack Analytics** – pattern treemap, severity donut, timeline, ports, tables.
-8. **Reports & Export** – HTML / JSON / CSV, preview and download.
-9. **Model Performance** – CSV validation/upload, training parameters, precision/recall/F1/FPR/ROC-AUC, confusion matrices, feature importance.
-10. **System Settings** – severity thresholds, replay pacing, backend status, rebuild demo.
+## 🔍 Machine Learning Model
 
-## Implemented vs not implemented
-| Implemented and tested | Not implemented / not verified |
+The current deployed demonstration uses synthetic network flow data for model training and evaluation.
+
+The model is designed to analyze network traffic characteristics and identify potentially anomalous patterns.
+
+Current model configuration includes:
+
+- 5,110 training samples.
+- 200 estimators.
+- Contamination parameter: 0.02.
+- Random state: 42.
+- Trained classifier and evaluation support.
+
+**Note:** These are demonstration model details, not a claim of real-world attack detection accuracy. Performance on real network traffic requires testing with representative datasets.
+
+---
+
+## 🚀 Deployment
+
+| Component | Platform |
 |---|---|
-| CSV upload, validation (reject-not-impute), batch & single prediction | Authentication / multi-user |
-| Isolation Forest + Random Forest, evaluation, persistence, explanations, severity rules | Real packet capture, NetFlow/PCAP ingestion, WebSocket streaming |
-| SQLite runs, incidents, reports, settings | Evaluation on real-world datasets |
-| 3D globe + 3D topology + 10 pages, rendered and exercised in headless Chromium | Verification on a physical GPU / other browsers |
-| 45 backend tests, 9 + 3 frontend tests, strict TS build | `start.bat` was not executed (no Windows machine available); its steps mirror the manual commands |
-| Windows launcher and docs | SHAP, MITRE ATT&CK mapping, Docker |
+| Frontend | Vercel |
+| Backend | Render |
+| Source Code | GitHub |
 
-See `docs/LIMITATIONS.md` for details and `docs/VIVA.md` for viva preparation.
+**Live Application:**  
+https://cyber-nexus-2-0.vercel.app/
+
+---
+
+## 🔮 Future Enhancements
+
+- Real-time network traffic monitoring.
+- Advanced deep learning-based threat forecasting.
+- Explainable AI for security alerts.
+- MITRE ATT&CK framework integration.
+- Advanced network topology visualization.
+- Automated incident response recommendations.
+- Advanced threat intelligence reporting.
+- Integration with real-world cybersecurity datasets.
+
+---
+
+## 🎓 Academic Project
+
+**Project Name:** CYBERNEXUS 2.0 – AI-Powered Cyber Threat Intelligence Platform
+
+**Domain:** Artificial Intelligence, Machine Learning & Cybersecurity
+
+**Project Type:** Final Year B.Tech Computer Science and Engineering Project
+
+---
+
+## 👩‍💻 Developer
+
+**Developed by:** Shagun Singh
+
+**GitHub:**  
+https
