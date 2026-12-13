@@ -1,0 +1,16 @@
+# ML workflow
+
+1. **Ingest & validate** (`ml/validation.py`). Nine required columns; rows with missing, non-numeric, infinite, negative, out-of-range or non-integer-port values are *rejected* and counted by reason (first 20 listed with CSV line numbers). Invalid IPs are rejected; invalid timestamps/coordinates are nulled and warned. Nothing is imputed.
+2. **Feature engineering** (`ml/features.py`). 12 model features: `log1p` of duration, packets, bytes and rates; `log_port_freq` (log of how common the destination port was in the training data, floored at 1e-5); `log1p(syn_flag_count)`; log forward/backward packet ratio; log average packet size; SYN ratio (SYN ÷ forward packets, capped at 1).
+3. **Split.** With labels: stratified 70/30 split (`random_state` fixed). Without labels: train on everything, no evaluation.
+4. **Isolation Forest** (`sklearn.ensemble.IsolationForest`, 200 trees, `max_samples=256`). By default fitted on the *normal* training flows only (a semi-supervised use of labels) so the decision threshold reflects normal behaviour; `contamination` (default 0.02) sets the threshold quantile, i.e. roughly the false-positive rate on normal traffic. Anomaly score = −`score_samples` (higher = more anomalous); `margin` = score − threshold; flagged if margin > 0.
+5. **Random Forest** (optional, only with labels): multi-class on `attack_type` (incl. `normal`), 200 trees, balanced class weights. For flows the Isolation Forest flagged, it names the pattern; if it predicts `normal` or has confidence < 0.5 the label is `unclassified`. Without labels no pattern name is ever produced.
+6. **Explanation** (`ml/explain.py`). Per feature robust baseline (median, scale = max(1.4826·MAD, 0.25·std, 1e-3)) from the training data → robust z-score per flagged flow → top ≤3 features with |z| ≥ 3, reported with the observed value, training median and 99th/1st percentile; rare destination ports are explained from the training port frequency. If nothing stands out the reason says the combination is jointly unusual. This is deviation analysis, **not SHAP and not causal**.
+7. **Severity** (`ml/severity.py`, documented heuristic, editable in Settings): by margin `<0.03 low`, `<0.08 medium`, `<0.15 high`, else `critical`; +1 level if ≥3 features have |z| ≥ 6. The thresholds were chosen by inspecting the synthetic score scale and are **not calibrated risk probabilities**.
+8. **Evaluation** (held-out test split): precision, recall, F1, false-positive rate, ROC-AUC, confusion matrix, per-attack recall for the Isolation Forest; accuracy, macro-F1, per-class table, confusion matrix and feature importance for the Random Forest.
+9. **Persistence.** `models/cybernexus_model.joblib` (+ `model_metrics.json`). Predictions, reasons and severities are stored per run in SQLite.
+
+## Reported results on the synthetic dataset (one run, seed 42, 30 % held-out = 2,384 flows)
+Isolation Forest: precision 0.822, recall 1.000, F1 0.902, false-positive rate 0.019, ROC-AUC 0.999 (TN 2148, FP 42, FN 0, TP 194).
+Random Forest: accuracy 1.000, macro-F1 1.000.
+**Interpretation:** the synthetic attack patterns are deliberately distinct, so recall/accuracy are near-perfect; this shows the pipeline works, **not** that it would perform this well on real traffic. The 42 false positives are rare-but-benign synthetic flows (e.g. very large downloads).
