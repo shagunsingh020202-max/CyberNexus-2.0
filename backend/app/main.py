@@ -31,8 +31,13 @@ async def lifespan(app: FastAPI):
 
 def create_app() -> FastAPI:
     app = FastAPI(title="CYBERNEXUS 2.0 API", version="2.0.0", description=DESCRIPTION, lifespan=lifespan)
-    app.add_middleware(CORSMiddleware, allow_origins=get_settings().cors_origins, allow_methods=["*"], allow_headers=["*"])
-    for r in (health, datasets, model, predict, stats, incidents, investigate, reports):
+    app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)    for r in (health, datasets, model, predict, stats, incidents, investigate, reports):
         app.include_router(r.router, prefix="/api")
 
     @app.exception_handler(RequestValidationError)
